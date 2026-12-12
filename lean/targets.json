@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-235715-B02D-AlternatingDyadicReversionSignRuns",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 1} a(n)x^n$ be the unique formal power series over $\\mathbb{Z}$ with $a(1)=1$ satisfying $A(A(x)-x)=A(x)^2$.\n\nIn the tail beginning at index eight, does every index $n>7$ belong to a run of exactly nine or ten consecutive coefficients that are all strictly positive or all strictly negative? The coefficient immediately after the run must have the opposite sign. If the run starts after index eight, the coefficient immediately before the run must also have the opposite sign.",
+          "title": "Sign runs in OEIS A389537",
+          "value": "The question asks whether every coefficient index starting at eight lies in a maximal positive or negative run of length nine or ten."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 1} a(n)x^n$ 是满足 $a(1)=1$ 和 $A(A(x)-x)=A(x)^2$ 的唯一整系数形式幂级数。\n\n在从第八项开始的尾部，每个下标 $n>7$ 是否都属于一个长度恰为九或十的连续同号段，其中各项全为正或全为负？该段之后紧邻的一项须与段内各项异号。若该段起于第八项之后，它之前紧邻的一项也须与段内各项异号。",
+          "title": "OEIS A389537 的连续同号段",
+          "value": "本题问从第八项起，每个系数下标是否都落在长度为九或十的极大正号段或负号段内。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "The second item in the Comments section, with the defining identities in the first and fifth items of the Formula section and the normalization in the Example section.",
+        "path": "README.md",
+        "prior_credit": "The second comment in Paul D. Hanna’s OEIS entry records the sign run lengths as a tentative observation.",
+        "revision": "ba40fa7a99b6d0555db3947d1fd0a9bbe91d2ff2",
+        "sha256": "387088e06f4e5f25e3f670cc4e7dfae199191adad8802eadbf8499d2761ba1a1"
+      },
+      "state": "preparing",
+      "target_digest": "cf104e0949fa6b3a65ef5aff8a0a31719d3901846fead401844d446c776e2dcd"
+    }
+  }
 }
