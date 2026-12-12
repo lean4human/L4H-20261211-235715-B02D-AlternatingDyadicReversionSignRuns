@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 1} a(n)x^n$ be the unique formal power series over $\\mathbb{Z}$ with $a(1)=1$ satisfying $A(A(x)-x)=A(x)^2$.",
+      "id": "normalized-integral-series",
+      "lean_fragment": "  ∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 0 →\n    PowerSeries.coeff 1 A = 1 →\n    PowerSeries.subst A (A - PowerSeries.X) = A ^ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Composition is formal substitution. Equivalently, $A$ is the compositional inverse of $R(x)=\\sum_{k\\ge 0}(-1)^k x^{2^k}$.",
+      "id": "compositional-inverse",
+      "lean_fragment": "  ∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 0 →\n    PowerSeries.coeff 1 A = 1 →\n    PowerSeries.subst A (A - PowerSeries.X) = A ^ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the tail beginning at index eight, does every index $n>7$ belong to a run of exactly nine or ten consecutive coefficients that are all strictly positive or all strictly negative?",
+      "id": "tail-coverage-and-length",
+      "lean_fragment": "    ∀ n : ℕ, 7 < n →\n      ∃ start length : ℕ, ∃ sign : ℤ,\n        8 ≤ start ∧\n        start ≤ n ∧ n < start + length ∧\n        (length = 9 ∨ length = 10) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all strictly positive or all strictly negative",
+      "id": "strict-common-sign",
+      "lean_fragment": "        (sign = 1 ∨ sign = -1) ∧\n        (∀ j : ℕ, start ≤ j → j < start + length →\n          0 < sign * PowerSeries.coeff j A) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficient immediately after the run must have the opposite sign.",
+      "id": "right-maximality",
+      "lean_fragment": "        sign * PowerSeries.coeff (start + length) A < 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If the run starts after index eight, the coefficient immediately before the run must also have the opposite sign.",
+      "id": "left-maximality",
+      "lean_fragment": "        (start = 8 ∨ sign * PowerSeries.coeff (start - 1) A < 0) ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ba40fa7a99b6d0555db3947d1fd0a9bbe91d2ff2",
+  "reading": {
+    "en": {
+      "contribution": "The target identifies the unique normalized integer series and asks whether each index from eight onward belongs to a maximal positive or negative run of exactly nine or ten terms.",
+      "credit": "Paul D. Hanna is credited for the sequence and the tentative observation in the second comment of his entry in the On-Line Encyclopedia of Integer Sequences.",
+      "motivation": "The generating series brings out a question about how often its integer coefficients change sign after the first seven terms.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 1} a(n)x^n$ be the unique formal power series over $\\mathbb{Z}$ with $a(1)=1$ satisfying $A(A(x)-x)=A(x)^2$.\n\nIn the tail beginning at index eight, does every index $n>7$ belong to a run of exactly nine or ten consecutive coefficients that are all strictly positive or all strictly negative? The coefficient immediately after the run must have the opposite sign. If the run starts after index eight, the coefficient immediately before the run must also have the opposite sign.",
+      "title": "Sign runs in OEIS A389537"
+    },
+    "zh": {
+      "contribution": "形式化以归一化条件确定唯一整系数级数，并询问从第八项起每个下标是否都属于长度恰为九或十的极大正号段或负号段。",
+      "credit": "数列及对同号段长度的试探性观察见 Paul D. Hanna 署名的整数数列在线百科全书条目，观察位于评论栏第二条。",
+      "motivation": "这一整数数列的生成级数引出了第七项以后系数如何变号的问题。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 1} a(n)x^n$ 是满足 $a(1)=1$ 和 $A(A(x)-x)=A(x)^2$ 的唯一整系数形式幂级数。\n\n在从第八项开始的尾部，每个下标 $n>7$ 是否都属于一个长度恰为九或十的连续同号段，其中各项全为正或全为负？该段之后紧邻的一项须与段内各项异号。若该段起于第八项之后，它之前紧邻的一项也须与段内各项异号。",
+      "title": "OEIS A389537 的连续同号段"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-235715-B02D-AlternatingDyadicReversionSignRuns",
+  "review_scope": {
+    "boundary_cases": "Eight is included, and the predecessor is tested for a start above eight. The positive seventh and negative eighth coefficients ensure the first tail run starts at a sign change even in the full sequence.",
+    "correspondence": {
+      "conclusion": "Every natural index from eight onward is covered by a maximal strictly positive or strictly negative consecutive run having nine or ten terms.",
+      "correspondence": "Lean uses a start, a length, and a common integer sign. Interior products enforce the sign and outside products certify maximality at each applicable boundary.",
+      "definitions": "The indexed integers are coefficients of the normalized formal series from the first formula. The fifth formula and the example identify its compositional inverse.",
+      "hypotheses": "The series is over the integers, has zero constant coefficient and linear coefficient one, and satisfies the original composition identity.",
+      "reviewer": "site-review-rtsw4HjzQi2zUW5OQ55U-m4oz-gCwo4IhfweYfBUEgY",
+      "scope": "This is the sign-run question in the second comment. The first comment on congruence modulo four is a separate conjecture about the same coefficients.",
+      "source_statement": "The second comment in Paul D. Hanna’s sequence entry conjectures sign-run lengths nine or ten at all natural indices strictly above seven."
+    },
+    "dependencies": "Mathlib supplies formal power series, substitution and ordered integer coefficients. The fixed upstream characterization is evidence for identification of the series.",
+    "domains": "Formal series and signs are over the integers. Sequence indices, starts, lengths, and interval bounds are natural numbers.",
+    "nonvacuity": "The fixed generating equation gives an eligible series and the fixed uniqueness theorem identifies it. The displayed coefficients exhibit a first run of nine terms beginning at eight.",
+    "preparer": "site-publication-ba40fa7a99b6d0555db3947d1fd0a9bbe91d2ff2",
+    "reviewer": "site-review-rtsw4HjzQi2zUW5OQ55U-m4oz-gCwo4IhfweYfBUEgY",
+    "source_sha256": "387088e06f4e5f25e3f670cc4e7dfae199191adad8802eadbf8499d2761ba1a1",
+    "target_digest": "cf104e0949fa6b3a65ef5aff8a0a31719d3901846fead401844d446c776e2dcd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "The second item in the Comments section, with the defining identities in the first and fifth items of the Formula section and the normalization in the Example section.",
+    "path": "README.md",
+    "prior_credit": "The second comment in Paul D. Hanna’s OEIS entry records the sign run lengths as a tentative observation.",
+    "revision": "ba40fa7a99b6d0555db3947d1fd0a9bbe91d2ff2",
+    "sha256": "387088e06f4e5f25e3f670cc4e7dfae199191adad8802eadbf8499d2761ba1a1"
+  },
+  "source_digest": "387088e06f4e5f25e3f670cc4e7dfae199191adad8802eadbf8499d2761ba1a1",
+  "sources": {
+    "README.md": {
+      "sha256": "387088e06f4e5f25e3f670cc4e7dfae199191adad8802eadbf8499d2761ba1a1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    PowerSeries.constantCoeff A = 0 →\n    PowerSeries.coeff 1 A = 1 →\n    PowerSeries.subst A (A - PowerSeries.X) = A ^ 2 →\n    ∀ n : ℕ, 7 < n →\n      ∃ start length : ℕ, ∃ sign : ℤ,\n        8 ≤ start ∧\n        start ≤ n ∧ n < start + length ∧\n        (length = 9 ∨ length = 10) ∧\n        (sign = 1 ∨ sign = -1) ∧\n        (∀ j : ℕ, start ≤ j → j < start + length →\n          0 < sign * PowerSeries.coeff j A) ∧\n        (start = 8 ∨ sign * PowerSeries.coeff (start - 1) A < 0) ∧\n        sign * PowerSeries.coeff (start + length) A < 0\n",
+    "state": "preparing",
+    "target_digest": "cf104e0949fa6b3a65ef5aff8a0a31719d3901846fead401844d446c776e2dcd"
+  },
+  "target_id": "proposition"
+}
