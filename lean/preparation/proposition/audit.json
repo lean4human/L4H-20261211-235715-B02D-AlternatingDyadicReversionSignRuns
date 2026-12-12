@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both series and variable have zero constant coefficient, so their difference has zero constant coefficient and formal substitution has its intended meaning.",
+      "clause": "normalized-integral-series",
+      "conclusion": "The composition substitutes the series minus the formal variable into that same series and equates the result to its square.",
+      "definitions": "The coefficient of degree n is the integer sequence term at index n. The indeterminate in the composition identity is the formal power series variable.",
+      "dependencies": "Mathlib supplies integer formal power series and substitution in the target. The fixed generating equation and uniqueness results justify the identification during review.",
+      "hypotheses": "The original sum starts at degree one and the example starts with the variable to the first power. These give zero constant coefficient and linear coefficient one.",
+      "nonvacuity": "The fixed generating equation supplies an integer series satisfying all three conditions. The fixed uniqueness theorem identifies all eligible series with that witness.",
+      "quantifiers": "The target ranges over all integer formal series and retains each series satisfying the three normalization conditions. The recorded uniqueness theorem identifies the sole eligible series.",
+      "scope_and_credit": "The generating function is from the first formula and the example in Paul D. Hanna’s OEIS entry. It identifies the sequence used by the sign-run observation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient vanishes and the summand at exponent one has positive sign, fixing the composition and the initial choice of sign.",
+      "clause": "compositional-inverse",
+      "conclusion": "The fixed inverse identities and generating equation connect the inverse description to the same normalized series used in the target.",
+      "definitions": "The inverse series starts with the variable and has alternating coefficients at powers of two. Its recurrence matches the inverse equation recorded upstream.",
+      "dependencies": "The fixed source gives the inverse equation, both inverse identities, and the existence and uniqueness clauses for the normalized generating series.",
+      "hypotheses": "The inverse series has zero constant coefficient and linear coefficient one, so its compositional inverse is defined over the integers.",
+      "nonvacuity": "The upstream generating series is constructed by integral compositional inversion and hence gives an eligible witness for the universally quantified target.",
+      "quantifiers": "The frozen target quantifies over normalized series satisfying the functional identity. Existence and uniqueness identify that class with the singleton consisting of the stated inverse.",
+      "scope_and_credit": "The inverse description is the fifth formula and the related-series example in Paul D. Hanna’s entry. The Lean obligations use its equivalent normalized characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Eight is the first eligible index. At that index the start is forced to be eight, and the positive permitted lengths exclude an empty interval.",
+      "clause": "tail-coverage-and-length",
+      "conclusion": "The inequalities put every tail index in a qualifying interval. The lower endpoint is included and the upper endpoint is excluded.",
+      "definitions": "The run is a consecutive interval beginning at its start, with the index at start plus length as its first excluded index.",
+      "dependencies": "Natural number addition and order express the interval. The following target clauses impose its common strict sign and the conditions at its endpoints.",
+      "hypotheses": "The run starts at eight or later, and its length must be exactly nine or exactly ten. The series satisfies all previously stated normalization conditions.",
+      "nonvacuity": "The tail contains eight and arbitrarily many further indices. The displayed coefficients give a first run from eight through sixteen.",
+      "quantifiers": "For each natural index strictly greater than seven the target introduces a natural start and length and an integer sign for a run covering that index.",
+      "scope_and_credit": "This is the universal reading of the length observation in the second comment of Paul D. Hanna’s OEIS entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An index at the start is tested and the index just after the interval is handled by the following boundary condition. A zero coefficient cannot pass the strict test.",
+      "clause": "strict-common-sign",
+      "conclusion": "The product inequality expresses all positive coefficients for the positive witness and all negative coefficients for the negative witness.",
+      "definitions": "The sign witness is either positive one or negative one. Multiplication by the witness converts the chosen sign to a strict positivity inequality.",
+      "dependencies": "The test uses integer order and multiplication on coefficients of the same formal series identified by the preceding conditions.",
+      "hypotheses": "Both the lower inclusive bound and the upper exclusive bound apply to the coefficient index in the sign condition.",
+      "nonvacuity": "The interval is nonempty because either permitted length is positive. The displayed coefficients from eight through sixteen supply a negative instance.",
+      "quantifiers": "One integer sign is chosen for the entire interval. Every natural index in that interval satisfies the same strict positivity test after multiplication by that sign.",
+      "scope_and_credit": "Strict positive and negative runs give the recorded meaning of signs throughout the queried tail of Paul D. Hanna’s sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The natural index tail has no final element, so each chosen finite run always has a right neighbor within the tail.",
+      "clause": "right-maximality",
+      "conclusion": "Strict opposite sign immediately to the right prevents extending the run by a coefficient on that side.",
+      "definitions": "The first outside index is the start plus the length. A negative product there means this coefficient has the opposite sign from the common sign inside.",
+      "dependencies": "The test combines integer multiplication and natural index arithmetic. Universal strict sign coverage excludes zero at every right neighbor.",
+      "hypotheses": "The right boundary test uses the same sign witness as the interval sign condition and has no separate side condition.",
+      "nonvacuity": "The first displayed negative run ends at sixteen and the coefficient at seventeen is positive, exhibiting the first such boundary.",
+      "quantifiers": "For every chosen run the target tests the coefficient at the first natural index after the interval.",
+      "scope_and_credit": "The second OEIS comment concerns sign-run lengths. Right maximality prevents a proper segment of a longer run from satisfying the specification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first possible start the branch for eight applies. At any later start natural subtraction by one gives the genuine predecessor without truncation.",
+      "clause": "left-maximality",
+      "conclusion": "The condition prevents extension to the left within the tail. The OEIS values at seven and eight also make the first tail run maximal in the full sequence.",
+      "definitions": "The preceding coefficient is at the start decreased by one. Its product with the common sign is strictly negative.",
+      "dependencies": "The condition uses natural index arithmetic and the same integer sign as the interior. The displayed prefix verifies the treatment of the initial boundary.",
+      "hypotheses": "The start is at least eight. If it is different from eight, it is greater than eight and its predecessor belongs to the tail.",
+      "nonvacuity": "The OEIS data give a positive coefficient at seven and a negative one at eight. The next run begins at seventeen after the negative coefficient at sixteen.",
+      "quantifiers": "For every chosen run starting after eight the target tests the coefficient at the preceding index. The alternative branch handles the start at eight.",
+      "scope_and_credit": "The interpretation matches the maximal sign runs in the second comment of Paul D. Hanna’s entry over the exact range it specifies.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5f396337736faffdd0eeeb415ab380c5a0cfa4006ee7e1ee6d2a976139bad2b6",
+  "repository": "lean4human/L4H-20261211-235715-B02D-AlternatingDyadicReversionSignRuns",
+  "reviewer_operation": "site-review-rtsw4HjzQi2zUW5OQ55U-m4oz-gCwo4IhfweYfBUEgY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The statements from the first and fifth formulas and the example identify the complete normalized series of the second comment. The Lean target covers every index strictly above seven, requires exactly nine or ten terms with a common strict sign, and checks each boundary needed for maximality. The displayed sign change from seven to eight identifies the initial tail boundary. The comment’s parenthetical wording reports the absence of an obvious pattern. The separate first comment is a modulo-four classification with an existing independent topic.",
+  "source_digest": "387088e06f4e5f25e3f670cc4e7dfae199191adad8802eadbf8499d2761ba1a1",
+  "target_id": "proposition"
+}

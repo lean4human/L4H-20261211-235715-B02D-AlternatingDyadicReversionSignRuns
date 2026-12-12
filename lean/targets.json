@@ -24,6 +24,30 @@
           "value": "本题问从第八项起，每个系数下标是否都落在长度为九或十的极大正号段或负号段内。"
         }
       },
+      "review": {
+        "boundary_cases": "Eight is included, and the predecessor is tested for a start above eight. The positive seventh and negative eighth coefficients ensure the first tail run starts at a sign change even in the full sequence.",
+        "correspondence": {
+          "conclusion": "Every natural index from eight onward is covered by a maximal strictly positive or strictly negative consecutive run having nine or ten terms.",
+          "correspondence": "Lean uses a start, a length, and a common integer sign. Interior products enforce the sign and outside products certify maximality at each applicable boundary.",
+          "definitions": "The indexed integers are coefficients of the normalized formal series from the first formula. The fifth formula and the example identify its compositional inverse.",
+          "hypotheses": "The series is over the integers, has zero constant coefficient and linear coefficient one, and satisfies the original composition identity.",
+          "reviewer": "site-review-rtsw4HjzQi2zUW5OQ55U-m4oz-gCwo4IhfweYfBUEgY",
+          "scope": "This is the sign-run question in the second comment. The first comment on congruence modulo four is a separate conjecture about the same coefficients.",
+          "source_statement": "The second comment in Paul D. Hanna’s sequence entry conjectures sign-run lengths nine or ten at all natural indices strictly above seven."
+        },
+        "dependencies": "Mathlib supplies formal power series, substitution and ordered integer coefficients. The fixed upstream characterization is evidence for identification of the series.",
+        "domains": "Formal series and signs are over the integers. Sequence indices, starts, lengths, and interval bounds are natural numbers.",
+        "evidence": {
+          "audit_sha256": "67450f0ad6cc8ccd1bde5ea4a792a7f4badcb1e3ef2929cecd37d32dfd04fc30",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5f396337736faffdd0eeeb415ab380c5a0cfa4006ee7e1ee6d2a976139bad2b6"
+        },
+        "nonvacuity": "The fixed generating equation gives an eligible series and the fixed uniqueness theorem identifies it. The displayed coefficients exhibit a first run of nine terms beginning at eight.",
+        "preparer": "site-publication-ba40fa7a99b6d0555db3947d1fd0a9bbe91d2ff2",
+        "reviewer": "site-review-rtsw4HjzQi2zUW5OQ55U-m4oz-gCwo4IhfweYfBUEgY",
+        "source_sha256": "387088e06f4e5f25e3f670cc4e7dfae199191adad8802eadbf8499d2761ba1a1",
+        "target_digest": "cf104e0949fa6b3a65ef5aff8a0a31719d3901846fead401844d446c776e2dcd"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "ba40fa7a99b6d0555db3947d1fd0a9bbe91d2ff2",
         "sha256": "387088e06f4e5f25e3f670cc4e7dfae199191adad8802eadbf8499d2761ba1a1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cf104e0949fa6b3a65ef5aff8a0a31719d3901846fead401844d446c776e2dcd"
     }
   }
